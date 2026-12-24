@@ -1,0 +1,19 @@
+diff --git a/openwhispr-mobile/src/screens/AccountScreen.tsx b/openwhispr-mobile/src/screens/AccountScreen.tsx
+index c3ae745..fe072b1 100644
+--- a/openwhispr-mobile/src/screens/AccountScreen.tsx
++++ b/openwhispr-mobile/src/screens/AccountScreen.tsx
+@@ -382,6 +382,14 @@ export default function AccountScreen() {
+             title="AI Models"
+             onPress={() => router.push('/(account)/ai-models')}
+           />
++          <SettingsRow
++            iconStyle="line"
++            icon="text.quote"
++            mdIcon="TextQuote"
++            title="Cleanup Prompt"
++            subtitle="Edit system prompt"
++            onPress={() => router.push('/(account)/cleanup-prompt')}
++          />
+           <SettingsRow
+             iconStyle="line"
+             icon="slider.horizontal.3"
