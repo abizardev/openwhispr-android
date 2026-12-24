@@ -61,6 +61,21 @@ jobs:
         working-directory: src/openwhispr-mobile
         run: node_modules/.bin/expo prebuild --platform android --no-install
 
+      - name: Resolve manifest backup attribute conflict
+        working-directory: src/openwhispr-mobile/android
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          if 'xmlns:tools' not in s:
+              s = s.replace('<manifest', '<manifest xmlns:tools="http://schemas.android.com/tools"', 1)
+          if 'tools:replace' not in s:
+              s = s.replace('<application', '<application tools:replace="android:dataExtractionRules,android:fullBackupContent"', 1)
+          p.write_text(s)
+          print(p.read_text()[:800])
+          PY
+
       - name: Pin Kotlin stdlib to compiler version
         working-directory: src/openwhispr-mobile/android
         run: |
