@@ -70,7 +70,7 @@ jobs:
           s = p.read_text()
           if 'xmlns:tools' not in s:
               s = s.replace('<manifest', '<manifest xmlns:tools="http://schemas.android.com/tools"', 1)
-          if 'tools:replace' not in s:
+          if '<application tools:replace' not in s:
               s = s.replace('<application', '<application tools:replace="android:dataExtractionRules,android:fullBackupContent"', 1)
           p.write_text(s)
           print(p.read_text()[:800])
